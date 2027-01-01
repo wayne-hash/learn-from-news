@@ -1,21 +1,21 @@
 # Product Requirements Document (PRD)
-## English Learning Platform 鈥?MVP (Cold-Start Phase)
+## English Learning Platform - MVP (Cold-Start Phase)
 
-**Document Version:** 1.1  
-**Product Type:** Mobile App / Responsive Web (PWA-first recommended for MVP)  
+**Document Version:** 1.2
+**Product Type:** Mobile App / Responsive Web (PWA-first recommended for MVP)
 **Core Positioning:** An English intensive-reading platform based on legally clean content (VOA self-produced, public-domain classics, LibriVox audio), offering step-by-step intensive reading, bilingual explanations, tap-to-translate, shadowing, cloze review, auto-generated notes, and sequential unlocking.
 
-> **Note:** This document has been updated with confirmed MVP decisions from product discussion.
-> Section 12, 鈥淎ll MVP Addenda (Confirmed Decisions)鈥?, is authoritative where it overrides earlier text.
+> **Note:** This document is the consolidated English-only version of the MVP requirements.
+> If earlier drafts differ from this version, this document is the source of truth.
 
 ---
 
 ## 1. Product Scope & Objectives
 
 ### 1.1 MVP Goals
-1. Deliver a complete learning loop: **Guide 鈫?Intensive Reading 鈫?Shadowing 鈫?Cloze 鈫?Notes 鈫?Completion & Unlock**.
+1. Deliver a complete learning loop: **Guide -> Intensive Reading -> Shadowing -> Cloze -> Notes -> Completion & Unlock**.
 2. Let users select content by **Content Domain** and **Difficulty Level**.
-3. Enforce **sequential unlocking within each Domain 脳 Difficulty track**.
+3. Enforce **sequential unlocking within each Domain x Difficulty track**.
 4. Auto-generate structured intensive-reading notes upon completion.
 5. Allow free switching across domains/difficulties without losing progress.
 6. Use **My Achievements** as the primary entry point for reviewing completed chapters and re-practice.
@@ -23,7 +23,7 @@
 8. Keep the MVP learnable on a PWA with guest progress stored locally.
 
 ### 1.2 Out of Scope (MVP)
-- TED Talks and paid external-magazine deep content, shown as 鈥淐oming Soon鈥?until licensed.
+- TED Talks and paid external-magazine deep content, shown as "Coming Soon" until licensed.
 - Standalone Review tab/module.
 - Difficulty self-assessment or recommended-level test.
 - Social features, classroom/enterprise admin, advanced adaptive AI grading.
@@ -34,7 +34,7 @@
 ---
 
 ## 2. Target Users
-- College students and working professionals with basic English foundations (A2鈥揅1) who want structured intensive reading rather than passive listening.
+- College students and working professionals with basic English foundations (A2-C1) who want structured intensive reading rather than passive listening.
 - Learners who prefer choosing topics of interest and progressing at their own pace.
 - Guest users who first want to test the learning loop before upgrading to VIP.
 
@@ -43,21 +43,21 @@
 ## 3. Information Architecture & Navigation
 
 ### 3.1 Global Bottom Navigation (3 Tabs)
-1. **Discover** 鈥?Select Domain 鈫?Select Difficulty 鈫?Content List
-2. **Learning** 鈥?In-progress units / Continue Learning
-3. **Me** 鈥?Account Management, Intensive Reading Notes, Vocabulary Book, My Achievements, Settings
+1. **Discover** - Select Domain -> Select Difficulty -> Content List
+2. **Learning** - In-progress units / Continue Learning
+3. **Me** - Account Management, Intensive Reading Notes, Vocabulary Book, My Achievements, Settings
 
-> Note: No standalone 鈥淩eview鈥?tab. Review is accessed via **Me 鈫?My Achievements**, **Intensive Reading Notes**, or **Vocabulary Book**.
+> Note: No standalone "Review" tab. Review is accessed via **Me -> My Achievements**, **Intensive Reading Notes**, or **Vocabulary Book**.
 
 ### 3.2 Primary User Flow
 ```text
 Guest / VIP
-鈫?Select Domain
-鈫?Select Difficulty
-鈫?Content List
-鈫?Learning Unit (Guide 鈫?Intensive Reading 鈫?Shadowing 鈫?Cloze 鈫?Notes)
-鈫?Completion & Unlock
-鈫?Return to List / Go to My Achievements
+-> Select Domain
+-> Select Difficulty
+-> Content List
+-> Learning Unit (Guide -> Intensive Reading -> Shadowing -> Cloze -> Notes)
+-> Completion & Unlock
+-> Return to List / Go to My Achievements
 ```
 
 ---
@@ -86,7 +86,7 @@ Each domain card displays: domain name, icon, content count, user progress, and 
 |---|---|---|---|
 | L1 | Beginner | A2 | Main clauses, high-frequency chunks |
 | L2 | Intermediate | B1 | Complex clauses, translation shifts |
-| L3 | Advanced | B2 | Long sentences, tone & rhetoric |
+| L3 | Advanced | B2 | Long sentences, tone and rhetoric |
 | L4 | Challenge | C1 | Literary expression, cultural context |
 
 > No difficulty self-test or recommendation entry is provided. Users select levels directly based on static descriptions and content counts.
@@ -101,16 +101,16 @@ Each domain card displays: domain name, icon, content count, user progress, and 
 | Internet Archive short-story collections | Literature, Life, People | Public domain | Source short stories where appropriate |
 | LibriVox | Shadowing audio pairing | Public-domain recordings | Pair with public-domain texts; manually screen audio quality |
 
-**Editorial Constraint:** Do not publish full translations of copyrighted external media. Use excerpts for teaching/analysis only where permitted. Label AI-assisted explanations as 鈥淎I-assisted, editorially reviewed.鈥?
+**Editorial Constraint:** Do not publish full translations of copyrighted external media. Use excerpts for teaching/analysis only where permitted. Label AI-assisted explanations as "AI-assisted, editorially reviewed."
 
 ---
 
 ## 5. Unlocking & Progress State Machine
 
 ### 5.1 Track Isolation
-- Progress and unlocking are calculated independently per **Domain 脳 Difficulty** track.
+- Progress and unlocking are calculated independently per **Domain x Difficulty** track.
 - Different difficulty tracks inside the same domain do **not** share progress.
-- The first item in every Domain 脳 Difficulty track is unlocked by default.
+- The first item in every Domain x Difficulty track is unlocked by default.
 - Within the same track, the next item unlocks only after the previous item is marked **Completed**.
 
 **Example:**
@@ -121,7 +121,7 @@ Each domain card displays: domain name, icon, content count, user progress, and 
 ### 5.2 Item Status
 | Status | Trigger | Available Actions |
 |---|---|---|
-| Locked | Previous item in the same track not completed | Cannot enter; show 鈥淐omplete [Previous Title] to unlock鈥?|
+| Locked | Previous item in the same track not completed | Cannot enter; show "Complete [Previous Title] to unlock" |
 | Unlocked | First item in track, or previous item completed | Can start |
 | In Progress | Entered unit but not marked completed | Can resume from the last uncompleted step; does not unlock next item |
 | Completed | All five steps completed and user confirms completion on Notes | Auto-generate notes; unlock next item; record in My Achievements |
@@ -137,7 +137,7 @@ Each domain card displays: domain name, icon, content count, user progress, and 
 ## 6. Functional Requirements
 
 ### FR-1: Guest Trial & VIP Boundary
-- Guest mode is limited to **3 completed units globally**, across any Domain 脳 Difficulty track.
+- Guest mode is limited to **3 completed units globally**, across any Domain x Difficulty track.
 - After the guest reaches 3 completed units, further entry into any new learning unit triggers the VIP / upgrade flow.
 - The 3 completed units remain available in local guest progress.
 - Guest progress is stored locally in the browser using localStorage or IndexedDB.
@@ -145,13 +145,13 @@ Each domain card displays: domain name, icon, content count, user progress, and 
 - The UI must clearly tell users that local guest data may be lost if browser data is cleared or the user switches devices.
 
 ### FR-2: Domain Selection
-- Display 8 active domain cards + 2 鈥淐oming Soon鈥?greyed-out cards.
+- Display 8 active domain cards + 2 "Coming Soon" greyed-out cards.
 - Each active card shows domain name, icon, total units, user completion progress, and unlock status per difficulty.
-- 鈥淐oming Soon鈥?cards may support interest sign-up, but that is not required in MVP.
+- "Coming Soon" cards may support interest sign-up, but that is not required in MVP.
 
 ### FR-3: Difficulty Selection
-- Display L1鈥揕4 with labels, CEFR references, and static descriptions.
-- Show number of units and completed count for the selected domain 脳 difficulty.
+- Display L1-L4 with labels, CEFR references, and static descriptions.
+- Show number of units and completed count for the selected domain x difficulty.
 - Remember last selected domain/difficulty for returning users.
 
 ### FR-4: Content List
@@ -172,12 +172,12 @@ Persistent unit header: Title, Source, Difficulty, 5-step progress indicator, Ba
 | Step | Core Features | Interaction Requirements |
 |---|---|---|
 | **1. Guide** | Pre-reading introduction, context, learning objectives, audio preview if available | Required step before entering Intensive Reading |
-| **2. Intensive Reading** | Paragraph-level text, sentence breakdown, grammar highlights, key word/phrase annotation, tap-to-translate | Tap any word or preset phrase 鈫?popup with translation, phonetic if available, part of speech, meaning, and optional add-to-vocabulary action |
+| **2. Intensive Reading** | Paragraph-level text, sentence breakdown, grammar highlights, key word/phrase annotation, tap-to-translate | Tap any word or preset phrase -> popup with translation, phonetic if available, part of speech, meaning, and optional add-to-vocabulary action |
 | **3. Shadowing** | Listen, repeat, and user self-evaluation | No scoring in MVP; fallback to browser TTS when available; text-only self-assessment when neither original audio nor TTS is available |
 | **4. Cloze** | Auto-generated blanks, word-level or phrase-level, 1-2 blanks per sentence | User must click every blank to reveal the answer; completion requires all generated blanks to be viewed |
 | **5. Notes** | Template-based note generation with summary, key words, new words, example sentences, grammar points, and cloze items | Required final step; user can edit or delete the note; completion unlocks the next item |
 
-- Steps must be completed in strict order: Guide 鈫?Intensive Reading 鈫?Shadowing 鈫?Cloze 鈫?Notes.
+- Steps must be completed in strict order: Guide -> Intensive Reading -> Shadowing -> Cloze -> Notes.
 - Users cannot skip or reorder steps during the first pass of a unit.
 - A unit is completed only when all five steps are completed.
 - Review mode is available only after a unit is completed; after completion, users may freely revisit completed steps.
@@ -190,7 +190,7 @@ Persistent unit header: Title, Source, Difficulty, 5-step progress indicator, Ba
   - Shadowing self-assessment result if available
 - System actions:
   1. Generate structured intensive-reading note.
-  2. Unlock next item in the same Domain 脳 Difficulty track.
+  2. Unlock next item in the same Domain x Difficulty track.
   3. Add completed chapter to My Achievements.
 - Buttons:
   1. **Learn Next**
@@ -241,7 +241,7 @@ Sections:
 3. **Re-learning Completed Chapter:** Enters Review Mode; no duplicate unlocking; original note is preserved unless the user saves a new version.
 4. **No Audio:** Use TTS fallback when available; otherwise text-only Shadowing self-assessment; completion is never blocked.
 5. **Guest Progress:** Stored locally; no account sync in MVP; warn users about local-only data.
-6. **New Content Addition:** Appended to the end of the corresponding Domain 脳 Difficulty track; does not alter existing unlock states.
+6. **New Content Addition:** Appended to the end of the corresponding Domain x Difficulty track; does not alter existing unlock states.
 7. **Lock Prompt:** Must always state which specific previous chapter needs completion.
 8. **Cloze Data Gap:** If a blank answer is missing, hide that blank from the completion requirement and record it as a data issue.
 9. **Note Generation Failure:** Fall back to a minimal note with summary and key words; allow manual editing.
@@ -255,7 +255,7 @@ Sections:
 - **UserTrackProgress**: user_or_guest_key, domain_id, difficulty, unlocked_unit_ids, completed_unit_ids, in_progress_unit_id
 - **UnitProgress**: user_or_guest_key, unit_id, status, current_step, step_states, draft_data, completed_at
 - **StepState**: user_or_guest_key, unit_id, step, completed, progress_data
-- **VocabularyItem**: user_or_guest_key, word/phrase, phonetic, pos, meaning_zh, source_sentence, unit_id, added_at
+- **VocabularyItem**: user_or_guest_key, word/phrase, phonetic, pos, meaning_en, source_sentence, unit_id, added_at
 - **Note**: id, user_or_guest_key, unit_id, metadata, summary, key_words, new_words, example_sentences, grammar_points, cloze_items, updated_at
 - **AchievementRecord**: user_or_guest_key, unit_id, domain_id, difficulty, completed_at
 
@@ -265,7 +265,7 @@ Sections:
 - Mobile-first responsive UI; PWA recommended for MVP.
 - Guest and VIP progress must be stored reliably in local storage; local corruption should allow a reset action.
 - Audio playback and TTS fallback must degrade gracefully.
-- Tap-to-translate popup latency target: 鈮?00ms for cached/preloaded vocabulary.
+- Tap-to-translate popup latency target: under 500ms for cached/preloaded vocabulary.
 - Offline PWA support for cached units is required for MVP usability.
 - Content ingestion pipeline must enforce keyword filtering for disallowed wire-service content before publication.
 - VOA self-produced content must display source attribution.
@@ -287,7 +287,7 @@ Pipeline steps:
 7. Pair shadowing audio where available; otherwise mark the unit as text-only shadowing.
 8. Run template validation for note generation.
 9. Human editorial review of difficulty label, annotations, cloze blanks, and copyright status.
-10. Publish to the corresponding Domain 脳 Difficulty track.
+10. Publish to the corresponding Domain x Difficulty track.
 
 Pipeline output must be a structured content package containing:
 - Text
@@ -314,7 +314,7 @@ During cold start, machine-generated difficulty labels must be confirmed by a hu
   - Mark the missing explanation for editorial follow-up without blocking reading.
 - **Missing cloze answer:**
   - Hide that specific blank from the cloze step and record it as a data issue.
-  - Do not count the missing blank toward the 鈥渄ll blanks revealed鈥?completion requirement.
+  - Do not count the missing blank toward the "all blanks revealed" completion requirement.
 - **Note generation failure:**
   - Fall back to a minimal note containing only summary and key words.
   - Mark the note as degraded and allow manual editing.
@@ -322,7 +322,7 @@ During cold start, machine-generated difficulty labels must be confirmed by a hu
   - Cached units remain learnable offline.
   - Non-cached units must show a clear offline notice.
 - **Corrupt local guest data:**
-  - Offer a 鈥淩eset local guest progress鈥?action.
+  - Offer a "Reset local guest progress" action.
   - Preserve VIP/account data separately from local guest data when accounts are later supported.
 
 ---
@@ -341,10 +341,36 @@ During cold start, machine-generated difficulty labels must be confirmed by a hu
 
 ---
 
-## 13. Acceptance Criteria (Key Examples)
+## 13. Page Priority
+- **P0:**
+  - Discover domain selection
+  - Difficulty selection
+  - Content list with unlock states
+  - Learning unit shell with 5-step ordered flow
+  - Guide page
+  - Intensive Reading page with tap-to-translate
+  - Shadowing listen/repeat/self-assessment page
+  - Cloze reveal-and-complete page
+  - Notes template page
+  - Completion & unlock page
+- **P1:**
+  - Learning tab with in-progress unit list
+  - My Achievements list
+  - Intensive Reading Notes list
+  - Vocabulary Book
+  - Basic settings
+- **P2:**
+  - Badges / advanced achievements
+  - Note export formats
+  - Review analytics
+  - Social or account sync features
+
+---
+
+## 14. Acceptance Criteria (Key Examples)
 1. A guest can complete 3 units globally and then must be prompted to upgrade before entering a new unit.
-2. Every Domain 脳 Difficulty track shows its first unit as Unlocked by default.
-3. Completing Unit 1 in News 脳 L1 unlocks Unit 2 in News 脳 L1, while News 脳 L2 Unit 1 remains independently unlocked.
+2. Every Domain x Difficulty track shows its first unit as Unlocked by default.
+3. Completing Unit 1 in News x L1 unlocks Unit 2 in News x L1, while News x L2 Unit 1 remains independently unlocked.
 4. Exiting a unit at Shadowing and re-entering resumes at Shadowing, not Guide.
 5. A unit is completed only when Guide, Intensive Reading, Shadowing, Cloze, and Notes are all completed.
 6. In Cloze, the user must click every generated blank to reveal the answer before the step is complete.
